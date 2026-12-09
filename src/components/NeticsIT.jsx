@@ -247,7 +247,7 @@ export default function NeticsIT() {
 
                 <p>{item.text}</p>
 
-                <a href="/courses/technical-courses" className="nit-card-link">
+                <a href="/courses" className="nit-card-link">
                   Learn More
                   <FaArrowRight />
                 </a>

@@ -20,7 +20,7 @@ function Home() {
       {/* <MainPage/> */}
       {/* <Mentors/> */}
       <EventGallery/>
-      <Courses/>
+      {/* <Courses/> */}
       <Itcourses/>
      <ContactWidget/>
     </div>

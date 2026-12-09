@@ -94,13 +94,22 @@ function Navbar() {
                 Events
               </Link>
             </li>
+            {/* Events */}
+            <li className="nav-item">
+              <Link
+                to="/courses"
+                className={`nav-link ${scrolled ? "scrolled" : ""}`}
+              >
+                Courses
+              </Link>
+            </li>
 
 
             {/* ================================
                 COURSES DROPDOWN
             ================================= */}
 
-            <li
+            {/* <li
   className={`nav-item courses-nav-dropdown ${
     coursesOpen ? "courses-dropdown-open" : ""
   }`}
@@ -133,7 +142,7 @@ function Navbar() {
     </Link>
 
   </div>
-</li>
+</li> */}
 
 
             {/* Mentors */}

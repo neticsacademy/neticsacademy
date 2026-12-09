@@ -19,13 +19,13 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/courses/competitive-courses" element={<CoursesPage />} /> 
+        {/* <Route path="/courses/competitive-courses" element={<CoursesPage />} />  */}
         <Route path="/mentors" element={<MentorsPage />} />
         <Route path="/contact" element={<ContactPage />} />
         {/* <Route path="/about" element={<About />} /> */}
         <Route path="/about" element={<About />} />
          <Route path="/faq" element={<Faq />} />
-         <Route path="/courses/technical-courses" element={<ITCourses />}/>
+         <Route path="/courses" element={<ITCourses />}/>
          <Route path="/courses/:slug" element={<CourseDetails />} />
          <Route path="/events" element={<Events />} />
          <Route path="/reviews" element={<GoogleReviews />} />

@@ -241,7 +241,7 @@ export default function ITCourses() {
               </p>
 
               <a
-                href="#it-course-categories"
+                href="/#it-course-categories"
                 className="it-courses-hero-button"
               >
                 Explore Courses

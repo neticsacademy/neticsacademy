@@ -1,0 +1,290 @@
+
+/* NAVBAR DOWNLOAD BUTTON */
+.brochure-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 6px;
+  background: #ff6b00;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.brochure-download-btn:hover {
+  background: #101a32;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* FULL SCREEN POPUP OVERLAY */
+.brochure-modal-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 2147483647 !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  background: rgba(9, 18, 37, 0.82);
+  backdrop-filter: blur(6px);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* POPUP FORM */
+.brochure-modal {
+  position: relative !important;
+
+  width: 100%;
+  max-width: 480px;
+
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+
+  margin: auto;
+  padding: 38px;
+
+  overflow-y: auto;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border-radius: 14px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+  flex-shrink: 0;
+}
+
+@keyframes brochure-popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CLOSE BUTTON */
+.brochure-close-btn {
+  position: sticky;
+  float: right;
+  top: 0;
+  margin-top: -10px;
+  margin-right: -10px;
+
+  width: 35px;
+  height: 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #f2f3f5;
+  color: #333;
+
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.brochure-close-btn:hover {
+  background: #ff6b00;
+  color: #ffffff;
+}
+
+/* HEADING */
+.brochure-label {
+  display: block;
+  color: #ff6b00;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.brochure-modal h2 {
+  margin: 12px 0;
+  color: #101a32;
+  font-size: 27px;
+  line-height: 1.3;
+}
+
+.brochure-intro {
+  margin-bottom: 22px;
+  color: #687386;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* FORM */
+.brochure-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.brochure-modal form label {
+  margin-top: 8px;
+  color: #101a32;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.brochure-modal form label span {
+  color: #ff6b00;
+}
+
+.brochure-modal form input,
+.brochure-modal form select {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #dfe3ea;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #333333;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.brochure-modal form input:focus,
+.brochure-modal form select:focus {
+  border-color: #ff6b00;
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
+}
+
+/* ERROR */
+.brochure-error {
+  margin: 5px 0;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+/* SUBMIT BUTTON */
+.brochure-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 17px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 5px;
+  background: #ff6b00;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.brochure-submit-btn:hover {
+  background: #101a32;
+}
+
+/* FOOTNOTE */
+.brochure-modal small {
+  display: block;
+  margin-top: 17px;
+  color: #9299a5;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+  .brochure-modal {
+    max-width: 440px;
+    padding: 32px 26px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .brochure-modal-overlay {
+    padding: 12px;
+  }
+
+  .brochure-modal {
+    max-width: 100%;
+    max-height: calc(100dvh - 24px);
+    padding: 28px 20px;
+  }
+
+  .brochure-modal h2 {
+    font-size: 23px;
+  }
+}
+.brochure-modal-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  background: rgba(9, 18, 37, 0.82);
+  backdrop-filter: blur(6px);
+
+  overflow-y: auto;
+}
+
+.brochure-modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+
+  max-height: calc(100dvh - 40px);
+
+  margin: auto;
+  padding: 38px;
+
+  overflow-y: auto;
+  box-sizing: border-box;
+
+  background: #fff;
+  border-radius: 14px;
+
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .brochure-modal {
+    max-height: calc(100dvh - 24px);
+    padding: 28px 20px;
+  }
+}

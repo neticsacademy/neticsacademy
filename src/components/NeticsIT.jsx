@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   FaCode,
   FaNetworkWired,
@@ -247,10 +248,10 @@ export default function NeticsIT() {
 
                 <p>{item.text}</p>
 
-                <a href="/courses" className="nit-card-link">
-                  Learn More
-                  <FaArrowRight />
-                </a>
+                <Link to="/courses" className="nit-card-link">
+  Learn More
+  <FaArrowRight />
+</Link>
 
               </div>
             ))}
@@ -335,13 +336,13 @@ export default function NeticsIT() {
                 opportunities in the IT industry.
               </p>
 
-              <a
-                href="/courses/technical-courses"
-                className="nit-btn nit-btn-primary"
-              >
-                Explore Our Courses
-                <FaArrowRight />
-              </a>
+             <Link
+  to="/courses"
+  className="nit-btn nit-btn-primary"
+>
+  Explore Our Courses
+  <FaArrowRight />
+</Link>
 
             </div>
 

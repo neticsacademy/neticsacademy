@@ -1,72 +1,7 @@
-// import React from "react";
-// import "./ContactPage.css";
-// import Ugc from "../components/Ugc";
-// import { FaGlobe, FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
-// function ContactPage() {
-//   return (
-
-//     <div className="contact-container">
-//       <div><Ugc/></div>
-//        <div className="contact-container">
-//       <h4 className="contact-subtitle">NEED HELP?</h4>
-//       <h2 className="contact-title">GET IN TOUCH WITH US</h2>
-
-//       <div className="contact-grid">
-//         <div className="contact-card website">
-//           <FaGlobe className="icon" />
-//           <h3>Our LinkedIn</h3>
-//           <p>
-//             <a href="https://www.linkedin.com/in/netics-academy-117a0638" target="_blank" rel="noopener noreferrer">
-//               Netics Academy
-//             </a>
-//           </p>
-//         </div>
-
-//         <div className="contact-card phone">
-//           <FaPhoneAlt className="icon" />
-//           <h3>Call Us On</h3>
-//           <p>
-//             <a href="tel:+918086024800">+91 80860 24 800</a>
-//           </p>
-//         </div>
-
-//         <div className="contact-card email">
-//           <FaEnvelope className="icon" />
-//           <h3>Email Us</h3>
-//           <p>
-//             <a href="mailto:neticsitinnovations@gmail.com">neticsitinnovations@gmail.com</a>
-//           </p>
-//         </div>
-
-//         <div className="contact-card location">
-//           <FaMapMarkerAlt className="icon" />
-//           <h3>Our Location</h3>
-//           <p>
-//             4th Floor, Bhadra Centre, Kunnapuram Road, Ayurveda College Jn, Trivandrum 695001
-//           </p>
-//         </div>
-//       </div>
-
-//       {/* Google Map */}
-//       <div className="map-wrapper">
-//         <iframe
-//           title="Google Map"
-//           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3945.951282614079!2d76.95583207448541!3d8.48599619706992!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05bbfb6e35358f%3A0xe79822a0a2ad2ac!2sNetworkz%20Systems!5e0!3m2!1sen!2sin!4v1695123456789!5m2!1sen!2sin"
-//           width="100%"
-//           height="400"
-//           allowFullScreen=""
-//           loading="lazy"
-//         ></iframe>
-//       </div>
-//     </div>
-//     </div>
-    
-//   );
-// }
-
-// export default ContactPage;
 import React, { useState } from "react";
+import emailjs from "@emailjs/browser";
+
 import {
   FaMapMarkerAlt,
   FaPhoneAlt,
@@ -76,6 +11,7 @@ import {
   FaCode,
   FaCheckCircle,
 } from "react-icons/fa";
+
 import { Link } from "react-router-dom";
 import "./Contact.css";
 
@@ -87,54 +23,77 @@ const initialForm = {
   message: "",
 };
 
-export default function Contact() {
+export default function ContactPage() {
   const [formData, setFormData] = useState(initialForm);
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState("");
 
+  // EmailJS configuration
+  const SERVICE_ID = "service_0fvmkzs";
+  const TEMPLATE_ID = "template_80mnpip";
+  const PUBLIC_KEY = "lYb_OVAjIqPd29HUB";
+
+  // Handle input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
+
     setFormData((previous) => ({
       ...previous,
       [name]: value,
     }));
+
+    if (status) {
+      setStatus("");
+    }
   };
 
-  const handleSubmit = (e) => {
+  // Submit enquiry through EmailJS
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const subject = `Website Enquiry - ${formData.name}`;
+    if (sending) return;
 
-    const body = `
-Dear Netics IT Innovations Team,
+    setSending(true);
+    setStatus("");
 
-I would like to make an enquiry through your website.
+    const templateParams = {
+      from_name: formData.name,
+      from_email: formData.email,
+      phone: formData.phone,
+      course: formData.course || "Not specified",
+      message: formData.message,
+    };
 
-Name: ${formData.name}
-Email: ${formData.email}
-Phone: ${formData.phone}
-Course of Interest: ${formData.course || "Not specified"}
+    try {
+      const response = await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        templateParams,
+        PUBLIC_KEY
+      );
 
-Message:
-${formData.message}
+      console.log("Email sent successfully:", response);
 
-Regards,
-${formData.name}
-    `.trim();
+      setStatus("success");
+      setFormData(initialForm);
+    } catch (error) {
+      console.error("EmailJS sending error:", error);
 
-    const mailtoUrl =
-      `mailto:technicalhead.netics@gmail.com` +
-      `?subject=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(body)}`;
-
-    window.location.href = mailtoUrl;
+      setStatus("error");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
     <main className="nit-contact-page">
-      {/* Hero */}
+
+      {/* HERO SECTION */}
       <section className="nit-contact-hero">
         <div className="nit-contact-hero-glow" />
 
         <div className="nit-contact-container nit-contact-hero-content">
+
           <span className="nit-contact-eyebrow">
             WE'RE HERE TO HELP
           </span>
@@ -153,20 +112,24 @@ ${formData.name}
             <span>/</span>
             <span>Contact Us</span>
           </div>
+
         </div>
       </section>
 
-      {/* Contact details and enquiry form */}
+
+      {/* CONTACT DETAILS AND ENQUIRY FORM */}
       <section className="nit-contact-section">
         <div className="nit-contact-container">
+
           <div className="nit-contact-layout">
 
-            {/* Contact information */}
+            {/* CONTACT INFORMATION */}
             <aside className="nit-contact-info">
+
               <span className="nit-contact-section-label">
                 CONTACT INFORMATION
               </span>
-nnc
+
               <h2>
                 We'd Love to <span>Hear From You</span>
               </h2>
@@ -177,15 +140,18 @@ nnc
               </p>
 
               <div className="nit-contact-info-list">
+
+                {/* OFFICE */}
                 <a
                   className="nit-contact-info-item"
                   href="https://www.google.com/maps/search/?api=1&query=4th+Floor+Bhadra+Centre+Kunnampuram+Road+Ayurveda+College+Junction+Trivandrum+695001"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                 >
                   <span className="nit-contact-icon">
                     <FaMapMarkerAlt />
                   </span>
+
                   <span>
                     <strong>Our Office</strong>
                     <small>
@@ -196,19 +162,22 @@ nnc
                   </span>
                 </a>
 
+                {/* PHONE */}
                 <a
                   className="nit-contact-info-item"
-                  href="tel:+918086002480"
+                  href="tel:+918086024800"
                 >
                   <span className="nit-contact-icon">
                     <FaPhoneAlt />
                   </span>
+
                   <span>
                     <strong>Call Us</strong>
                     <small>+91 80860 24 800</small>
                   </span>
                 </a>
 
+                {/* EMAIL */}
                 <a
                   className="nit-contact-info-item"
                   href="mailto:neticsitinnovations@gmail.com"
@@ -216,16 +185,21 @@ nnc
                   <span className="nit-contact-icon">
                     <FaEnvelope />
                   </span>
+
                   <span>
                     <strong>Email Us</strong>
-                    <small>neticsitinnovations@gmail.com</small>
+                    <small>
+                      neticsitinnovations@gmail.com
+                    </small>
                   </span>
                 </a>
 
+                {/* WORKING HOURS */}
                 <div className="nit-contact-info-item">
                   <span className="nit-contact-icon">
                     <FaClock />
                   </span>
+
                   <span>
                     <strong>Working Hours</strong>
                     <small>
@@ -234,23 +208,32 @@ nnc
                     </small>
                   </span>
                 </div>
+
               </div>
 
+
+              {/* HELP CARD */}
               <div className="nit-contact-help-card">
                 <FaCode />
+
                 <div>
                   <h3>Ready to Build Your Future?</h3>
+
                   <p>
                     Tell us what you want to learn. We'll help you
                     explore the right training options.
                   </p>
                 </div>
               </div>
+
             </aside>
 
-            {/* Enquiry form */}
+
+            {/* ENQUIRY FORM */}
             <div className="nit-contact-form-card">
+
               <div className="nit-contact-form-heading">
+
                 <span className="nit-contact-section-label">
                   SEND AN ENQUIRY
                 </span>
@@ -260,14 +243,20 @@ nnc
                 <p>
                   Fill in your details and share your requirements.
                 </p>
+
               </div>
 
+
               <form onSubmit={handleSubmit}>
+
                 <div className="nit-contact-form-grid">
+
+                  {/* NAME */}
                   <div className="nit-contact-field">
                     <label htmlFor="contact-name">
                       Full Name <span>*</span>
                     </label>
+
                     <input
                       id="contact-name"
                       type="text"
@@ -277,13 +266,17 @@ nnc
                       onChange={handleChange}
                       autoComplete="name"
                       required
+                      disabled={sending}
                     />
                   </div>
 
+
+                  {/* EMAIL */}
                   <div className="nit-contact-field">
                     <label htmlFor="contact-email">
                       Email Address <span>*</span>
                     </label>
+
                     <input
                       id="contact-email"
                       type="email"
@@ -293,13 +286,17 @@ nnc
                       onChange={handleChange}
                       autoComplete="email"
                       required
+                      disabled={sending}
                     />
                   </div>
 
+
+                  {/* PHONE */}
                   <div className="nit-contact-field">
                     <label htmlFor="contact-phone">
                       Phone Number <span>*</span>
                     </label>
+
                     <input
                       id="contact-phone"
                       type="tel"
@@ -311,20 +308,28 @@ nnc
                       pattern="[+]?[0-9 ()-]{7,18}"
                       title="Enter a valid phone number."
                       required
+                      disabled={sending}
                     />
                   </div>
 
+
+                  {/* COURSE */}
                   <div className="nit-contact-field">
                     <label htmlFor="contact-course">
                       Course of Interest
                     </label>
+
                     <select
                       id="contact-course"
                       name="course"
                       value={formData.course}
                       onChange={handleChange}
+                      disabled={sending}
                     >
                       <option value="">Select a course</option>
+                      <option value="CCNA">CCNA</option>
+                      <option value="CCNP">CCNP</option>
+                      <option value="AWS">AWS</option>
                       <option value="Software Development">
                         Software Development
                       </option>
@@ -334,8 +339,14 @@ nnc
                       <option value="Python Programming">
                         Python Programming
                       </option>
+                      <option value="Java">
+                        Java
+                      </option>
                       <option value="Software Testing">
                         Software Testing
+                      </option>
+                      <option value="Playwright Automation">
+                        Playwright Automation
                       </option>
                       <option value="Networking">
                         Networking
@@ -353,10 +364,13 @@ nnc
                     </select>
                   </div>
 
+
+                  {/* MESSAGE */}
                   <div className="nit-contact-field nit-contact-field-full">
                     <label htmlFor="contact-message">
                       Your Message <span>*</span>
                     </label>
+
                     <textarea
                       id="contact-message"
                       name="message"
@@ -365,45 +379,90 @@ nnc
                       value={formData.message}
                       onChange={handleChange}
                       required
+                      disabled={sending}
                     />
                   </div>
+
                 </div>
 
+
+                {/* SUBMIT BUTTON */}
                 <button
                   type="submit"
                   className="nit-contact-submit"
+                  disabled={sending}
                 >
-                  Submit Enquiry <FaArrowRight />
+                  {sending ? "Sending Enquiry..." : "Submit Enquiry"}
+
+                  {!sending && <FaArrowRight />}
                 </button>
+
+
+                {/* SUCCESS MESSAGE */}
+                {status === "success" && (
+                  <div
+                    className="nit-contact-status success-message"
+                    role="status"
+                  >
+                    <FaCheckCircle />
+                    Thank you! Your enquiry has been submitted
+                    successfully. Our team will contact you soon.
+                  </div>
+                )}
+
+
+                {/* ERROR MESSAGE */}
+                {status === "error" && (
+                  <div
+                    className="nit-contact-status error-message"
+                    role="alert"
+                  >
+                    Unable to send your enquiry. Please try again
+                    or contact us directly by email or phone.
+                  </div>
+                )}
+
 
                 <p className="nit-contact-form-note">
                   <FaCheckCircle />
-                  Your enquiry will be prepared in your default email app.
+                  Your information will be sent securely through
+                  our configured email service.
                 </p>
+
               </form>
+
             </div>
+
           </div>
         </div>
       </section>
 
-      {/* Bottom call to action */}
+
+      {/* BOTTOM CALL TO ACTION */}
       <section className="nit-contact-bottom">
         <div className="nit-contact-container nit-contact-bottom-inner">
+
           <div>
             <h2>
               Your Next Step Starts <span>Here.</span>
             </h2>
+
             <p>
               Explore our technical training programs and take the next
               step in your learning journey.
             </p>
           </div>
 
-          <Link to="/courses/technical-courses" className="nit-contact-bottom-button">
+          <Link
+            to="/courses"
+            className="nit-contact-bottom-button"
+          >
             Explore Courses <FaArrowRight />
           </Link>
+
         </div>
       </section>
+
     </main>
   );
 }

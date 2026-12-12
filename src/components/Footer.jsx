@@ -292,9 +292,9 @@ export default function Footer() {
                 <span>Thiruvananthapuram, Kerala, India</span>
               </a>
 
-              <a href="mailto:neticstrainings@gmail.com">
+              <a href="mailto:neticsitinnovations@gmail.com">
                 <FaEnvelope />
-                <span>neticstrainings@gmail.com</span>
+                <span>neticsitinnovations@gmail.com</span>
               </a>
 
               <a href="tel:+918086002480">

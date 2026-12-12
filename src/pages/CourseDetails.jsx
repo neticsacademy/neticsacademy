@@ -7,17 +7,16 @@ import "./CourseDetails.css";
 export default function CourseDetails() {
   const { slug } = useParams();
 
-  const allCourses = courseCategories.flatMap((category) =>
-    category.courses.map((course) => ({
-      ...course,
-      category: category.title,
-    }))
-  );
+const course = courseCategories
+  .flatMap((category) => category.courses)
+  .find((item) => {
+    const courseSlug = item.name
+      .toLowerCase()
+      .replace(/\//g, "-")
+      .replace(/\s+/g, "-");
 
-  const course = allCourses.find(
-    (item) =>
-      item.name.toLowerCase().replace(/\s+/g, "-").replace(/\//g, "-") === slug
-  );
+    return courseSlug === slug;
+  });
 
   if (!course) {
     return (
@@ -62,9 +61,9 @@ export default function CourseDetails() {
                 Enquire Now →
               </Link>
 
-              <a href="#curriculum" className="cd-secondary-btn">
+              {/* <a href="#curriculum" className="cd-secondary-btn">
                 Explore Curriculum
-              </a>
+              </a> */}
             </div>
           </div>
 

@@ -1,215 +1,135 @@
-import React, { useState } from "react";
-import "./Ugc.css";
 
-import workshopPoster from "../img/workshops/cybersecurity.jpeg";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import "./Ugc.css";
 
 export default function Ugc() {
   const [showPopup, setShowPopup] = useState(false);
 
+  const combos = [
+    {
+      title: "Java Full Stack",
+      topics: "Core Java • Spring Boot • React • SQL",
+      description: "Build complete web applications.",
+    },
+    {
+      title: "Python Full Stack",
+      topics: "Python • Django • HTML • CSS • SQL",
+      description: "Develop modern web applications.",
+    },
+    {
+      title: "Software Testing Combo",
+      topics: "Manual Testing • Selenium • Playwright",
+      description: "Develop professional QA and automation skills.",
+    },
+    {
+      title: "Networking Combo",
+    topics: "CCNA • CCNP • Routing • Switching",
+    description: "Build strong networking and enterprise infrastructure skills.",
+    },
+  ];
+
   return (
     <>
-      {/* =========================================
-          TOP ANNOUNCEMENT BAR
-      ========================================= */}
-
+      {/* ANNOUNCEMENT BAR */}
       <div className="ugc-container">
-
-        <marquee
-          behavior="scroll"
-          direction="left"
-          scrollamount="6"
-        >
-          📢{" "}
-          <strong>UPCOMING WORKSHOP: CYBER SECURITY</strong>
-
-          &nbsp; | &nbsp;
-
-          🛡️ Become a Certified SOC Analyst
-
-          &nbsp; | &nbsp;
-
-          📅 October 10, 2026
-
-          &nbsp; | &nbsp;
-
-          🕗 8:00 PM
-
-          &nbsp; | &nbsp;
-
-          💻 Online Mode
-
-          &nbsp; | &nbsp;
-
-          <button
-            className="ugc-register-link"
-            onClick={() => setShowPopup(true)}
-          >
-            Register Now →
-          </button>
-        </marquee>
-
+        <div className="ugc-marquee">
+          <div className="ugc-marquee-content">
+            {Array.from({ length: 2 }).map((_, index) => (
+              <span className="ugc-marquee-group" key={index}>
+                🚀 <strong>ADMISSIONS OPEN!</strong>
+                &nbsp; | &nbsp;
+                💻 Explore Software Course Combos
+                &nbsp; | &nbsp;
+                🎯 Learn Java Full Stack, Python, Testing & Power BI
+                &nbsp; | &nbsp;
+                📈 Upgrade Your Skills. Build Your Career.
+                &nbsp; | &nbsp;
+                <button
+                  className="ugc-register-link"
+                  onClick={() => setShowPopup(true)}
+                >
+                  Enquire Now →
+                </button>
+                &nbsp;&nbsp;&nbsp;&nbsp;
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
 
-
-      {/* =========================================
-          POPUP
-      ========================================= */}
-
+      {/* COMBO COURSES POPUP */}
       {showPopup && (
-
         <div
-          className="workshop-popup-overlay"
+          className="ugc-popup-overlay"
           onClick={() => setShowPopup(false)}
         >
-
           <div
-            className="workshop-popup"
+            className="ugc-popup"
             onClick={(e) => e.stopPropagation()}
           >
-
-            {/* CLOSE BUTTON */}
-
             <button
-              className="workshop-popup-close"
+              className="ugc-popup-close"
               onClick={() => setShowPopup(false)}
               aria-label="Close popup"
             >
               ×
             </button>
 
-
-            {/* POSTER */}
-
-            <div className="workshop-popup-image">
-
-              <img
-                src={workshopPoster}
-                alt="Cyber Security Workshop"
-              />
-
-            </div>
-
-
-            {/* DETAILS */}
-
-            <div className="workshop-popup-content">
-
-              <span className="workshop-popup-label">
-                UPCOMING WORKSHOP
+            <div className="ugc-popup-content">
+              <span className="ugc-popup-label">
+                NETICS ACADEMY | ADMISSIONS OPEN
               </span>
 
               <h2>
-                Cyber Security
+                Learn More. <span>Build More.</span>
               </h2>
 
-              <h3>
-                Become a Certified SOC Analyst
-              </h3>
-
-              <p className="workshop-popup-description">
-                Start your IT security career with practical
-                cybersecurity and SOC monitoring experience.
+              <p>
+                Go beyond individual courses. Explore practical
+                software learning pathways designed to develop
+                multiple industry-relevant skills.
               </p>
 
+              <div className="ugc-combo-grid">
+                {combos.map((combo, index) => (
+                  <div className="ugc-combo-card" key={combo.title}>
+                    <span className="ugc-combo-number">
+                      0{index + 1}
+                    </span>
 
-              {/* WORKSHOP DETAILS */}
+                    <h3>{combo.title}</h3>
 
-              <div className="workshop-details">
+                    <p>{combo.description}</p>
 
-                <div className="workshop-detail">
-
-                  <span className="detail-icon">
-                    📅
-                  </span>
-
-                  <div>
-                    <small>Date</small>
-                    <strong>October 10, 2026</strong>
+                    <small>{combo.topics}</small>
                   </div>
-
-                </div>
-
-
-                <div className="workshop-detail">
-
-                  <span className="detail-icon">
-                    🕗
-                  </span>
-
-                  <div>
-                    <small>Time</small>
-                    <strong>8:00 PM</strong>
-                  </div>
-
-                </div>
-
-
-                <div className="workshop-detail">
-
-                  <span className="detail-icon">
-                    💻
-                  </span>
-
-                  <div>
-                    <small>Mode</small>
-                    <strong>Online</strong>
-                  </div>
-
-                </div>
-
-
-                <div className="workshop-detail">
-
-                  <span className="detail-icon">
-                    📞
-                  </span>
-
-                  <div>
-                    <small>Contact</small>
-                    <strong>+91 80860 024 800</strong>
-                  </div>
-
-                </div>
-
+                ))}
               </div>
 
+              <div className="ugc-popup-cta">
+                <h3>Not sure which course to choose?</h3>
+                <p>
+                  Talk to our team and find a learning path
+                  that matches your career goals.
+                </p>
 
-              {/* HIGHLIGHTS */}
-
-              <div className="workshop-highlights">
-
-                <span>Workshop Highlights</span>
-
-                <ul>
-                  <li>Real-Time SOC Monitoring Practice</li>
-                  <li>Practical Cybersecurity Training</li>
-                  <li>Industry-Oriented Learning</li>
-                  <li>Expert-Led Session</li>
-                </ul>
-
+                <Link
+                  to="/contact"
+                  className="ugc-enquiry-btn"
+                  onClick={() => setShowPopup(false)}
+                >
+                  Enquire About Courses →
+                </Link>
               </div>
 
-
-              {/* REGISTER BUTTON */}
-
-              <a
-                href="https://forms.gle/CcPaiJoWxRFHbqeKA"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="workshop-register-btn"
-              >
-                Register Now
-                <span>→</span>
-              </a>
-
+              <p className="ugc-popup-footer">
+                Practical Training | Expert Guidance | Career-Focused Learning
+              </p>
             </div>
-
           </div>
-
         </div>
-
       )}
-
     </>
   );
 }

@@ -240,13 +240,12 @@ export default function ITCourses() {
                 expert guidance and career-focused learning programs.
               </p>
 
-              <a
-                href="/#it-course-categories"
-                className="it-courses-hero-button"
-              >
-                Explore Courses
-              </a>
-
+             <a
+  href="#/courses"
+  className="it-courses-hero-button"
+>
+  Explore Courses
+</a>
             </div>
           </div>
 
@@ -307,63 +306,56 @@ export default function ITCourses() {
               </div>
 
 
-              <div className="it-course-grid">
+            <div className="it-course-grid">
+  {category.courses.map((course, index) => {
+    const slug = course.name
+      .toLowerCase()
+      .replace(/\//g, "-")
+      .replace(/\s+/g, "-");
 
-                {category.courses.map((course, index) => (
+    return (
+      <Link
+        to={`/courses/${slug}`}
+        className="it-course-card"
+        key={course.name}
+      >
+        <div className="it-course-image">
+          <img
+            src={course.image}
+            alt={`${course.name} training`}
+            loading="lazy"
+          />
+        </div>
 
-                  <div
-                    className="it-course-card"
-                    key={course.name}
-                  >
-                    <div className="it-course-image">
-                      <img
-                        src={course.image}
-                        alt={`${course.name} training`}
-                        loading="lazy"
-                      />
-                    </div>
-                    <Link
-                      to={`/courses/${course.name
-                        .toLowerCase()
-                        .replace(/\s+/g, "-")
-                        .replace(/\//g, "-")}`}
-                      className="it-course-card"
-                      key={course.name}
-                    >
-                      <div className="it-course-card-top">
-                        <span className="it-course-number">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
+        <div className="it-course-card-top">
+          <span className="it-course-number">
+            {String(index + 1).padStart(2, "0")}
+          </span>
 
-                        <div className="it-course-icon">
-                          {course.name.charAt(0)}
-                        </div>
-                      </div>
+          <div className="it-course-icon">
+            {course.name.charAt(0)}
+          </div>
+        </div>
 
-                      <h3>{course.name}</h3>
+        <h3>{course.name}</h3>
 
-                      <p className="it-course-description">
-                        {course.description}
-                      </p>
+        <p className="it-course-description">
+          {course.description}
+        </p>
 
-                      <div className="it-course-topics">
-                        {course.topics.map((topic) => (
-                          <span key={topic}>{topic}</span>
-                        ))}
-                      </div>
+        <div className="it-course-topics">
+          {course.topics.map((topic) => (
+            <span key={topic}>{topic}</span>
+          ))}
+        </div>
 
-                      <div className="it-course-card-footer">
-                        <span>
-                          View Course Details →
-                        </span>
-                      </div>
-                    </Link>
-
-                  </div>
-
-                ))}
-
-              </div>
+        <div className="it-course-card-footer">
+          <span>View Course Details →</span>
+        </div>
+      </Link>
+    );
+  })}
+</div>
 
             </div>
 
@@ -391,10 +383,10 @@ export default function ITCourses() {
             developing practical skills with Netics Academy.
           </p>
 
-          <a href="/contact" className="it-courses-cta-button">
-            Get Started
-            <span>→</span>
-          </a>
+      <Link to="/contact" className="it-courses-cta-button">
+  Get Started
+  <span>→</span>
+</Link>
 
         </div>
 

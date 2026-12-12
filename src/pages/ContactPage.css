@@ -94,3 +94,30 @@
     border: none;
     border-radius: 12px;
   }
+  .nit-contact-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  margin-top: 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.success-message {
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+}
+
+.error-message {
+  color: #991b1b;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+}
+
+.nit-contact-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

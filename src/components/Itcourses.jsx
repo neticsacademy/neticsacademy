@@ -1,3 +1,5 @@
+import React from "react";
+import { Link } from "react-router-dom";
 import "./Itcourses.css";
 
 function Itcourses() {
@@ -17,22 +19,32 @@ function Itcourses() {
     "Java",
   ];
 
+  // Generate course URL
+  const getCourseSlug = (course) =>
+    course
+      .toLowerCase()
+      .replace(/\//g, "-")
+      .replace(/\s+/g, "-");
+
   return (
     <section className="companies">
-      <h2 className="title">Technical courses offered by Netics IT Innovation</h2>
+      <h2 className="title">
+        Technical Courses Offered by Netics IT Innovations
+      </h2>
+
       <br />
+
       <div className="companies-slider">
         <div className="slider-track">
           {[...courses, ...courses].map((course, index) => (
-            <a
-              key={index}
-              href="https://www.neticsacademy.com/courses/technical-courses"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              key={`${course}-${index}`}
+              to={`/courses/${getCourseSlug(course)}`}
               className="course-link"
+              aria-label={`View ${course} course details`}
             >
               {course}
-            </a>
+            </Link>
           ))}
         </div>
       </div>

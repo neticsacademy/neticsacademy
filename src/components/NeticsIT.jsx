@@ -112,10 +112,11 @@ export default function NeticsIT() {
             </p>
 
             <div className="nit-hero-buttons">
-              <a href="#technical-training" className="nit-btn nit-btn-primary">
-                Explore Training
-                <FaArrowRight />
-              </a>
+              
+              <Link to="/courses" className="nit-btn nit-btn-primary">
+  Explore Courses
+  <FaArrowRight />
+</Link>
 
               <a href="#contact" className="nit-btn nit-btn-outline">
                 Get Started
